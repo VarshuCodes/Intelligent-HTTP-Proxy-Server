@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent HTTP Proxy Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Proxy<span>Monitor</span></h2>
+
+            <nav>
+                <a href="#overview" class="active">Overview</a>
+                <a href="#servers">Backend Servers</a>
+                <a href="#loadbalancing">Load Balancing</a>
+                <a href="#cache">Cache Management</a>
+                <a href="#logs">HTTP Logs</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Intelligent HTTP Proxy<br>
+                <small>Java Socket Programming</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Monitoring Dashboard</h1>
+                    <p>Intelligent HTTP Proxy Server</p>
+                </div>
+
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    Monitoring API
+                </div>
+            </header>
+
+            <!-- Overview -->
+            <section id="overview">
+                <h2>Overview</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Requests</p>
+                        <h2 id="totalRequests">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Cache Hits</p>
+                        <h2 id="cacheHits">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Cache Misses</p>
+                        <h2 id="cacheMisses">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Cache Hit Rate</p>
+                        <h2 id="hitRate">0%</h2>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Backend Servers -->
+            <section id="servers">
+                <h2>Backend Servers</h2>
+
+                <div class="server-grid">
+
+                    <div class="server-card">
+                        <h3>Backend 1</h3>
+                        <p>Port: 8081</p>
+                        <span class="server-status">Checking...</span>
+                    </div>
+
+                    <div class="server-card">
+                        <h3>Backend 2</h3>
+                        <p>Port: 8082</p>
+                        <span class="server-status">Checking...</span>
+                    </div>
+
+                    <div class="server-card">
+                        <h3>Backend 3</h3>
+                        <p>Port: 8083</p>
+                        <span class="server-status">Checking...</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Charts -->
+            <section id="loadbalancing">
+                <h2>Load Balancing</h2>
+
+                <div class="chart-card">
+                    <canvas id="requestChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Cache Management -->
+            <section id="cache">
+                <h2>Cache Management</h2>
+
+                <div class="cache-card">
+                    <p>Cached Resources</p>
+                    <h2 id="cachedResources">0</h2>
+                </div>
+            </section>
+
+            <!-- Logs -->
+			<!-- Logs -->
+			<section id="logs">
+			    <h2>HTTP Request Logs</h2>
+
+			    <div class="log-card">
+			        <table class="logs-table">
+			            <thead>
+			                <tr>
+			                    <th>Time</th>
+			                    <th>Method</th>
+			                    <th>URL</th>
+			                    <th>Backend</th>
+			                    <th>Status</th>
+			                </tr>
+			            </thead>
+
+			            <tbody id="logsTableBody">
+			                <tr>
+			                    <td colspan="5">Waiting for HTTP requests...</td>
+			                </tr>
+			            </tbody>
+			        </table>
+			    </div>
+			</section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

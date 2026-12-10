@@ -1,0 +1,323 @@
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #DCE9ED;
+    color: #164E63;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 250px;
+    background: #C8E3E9;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #B7D0D8;
+    box-shadow: 3px 0 15px rgba(8, 75, 95, 0.07);
+}
+
+.sidebar h2 {
+    font-size: 23px;
+    margin-bottom: 45px;
+    color: #164E63;
+}
+
+.sidebar h2 span {
+    color: #087E9B;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #365B69;
+    padding: 13px 15px;
+    border-radius: 9px;
+    transition: 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #A9D5DF;
+    color: #07566B;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #52717D;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    margin-left: 250px;
+    padding: 35px;
+    width: calc(100% - 250px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    background: #F1F6F8;
+    padding: 25px 28px;
+    border-radius: 14px;
+    border: 1px solid #C4D8DE;
+    box-shadow: 0 4px 15px rgba(8, 75, 95, 0.06);
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #164E63;
+}
+
+.topbar p {
+    color: #58717D;
+    font-size: 14px;
+}
+
+.connection-status {
+    color: #047857;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #10B981;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    margin-bottom: 40px;
+    scroll-margin-top: 25px;
+}
+
+section > h2 {
+    font-size: 20px;
+    color: #164E63;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   STATISTICS
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card,
+.server-card,
+.chart-card,
+.cache-card,
+.log-card {
+    background: #F1F6F8;
+    border: 1px solid #C4D8DE;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(8, 75, 95, 0.06);
+}
+
+.stat-card {
+    border-top: 3px solid #0891B2;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover,
+.server-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(8, 75, 95, 0.12);
+}
+
+.stat-card p {
+    color: #58717D;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #087E9B;
+}
+
+/* =========================
+   BACKEND SERVERS
+========================= */
+
+.server-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.server-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.server-card h3 {
+    font-size: 18px;
+    color: #164E63;
+    margin-bottom: 12px;
+}
+
+.server-card p {
+    color: #58717D;
+    margin-bottom: 18px;
+}
+
+.server-status {
+    display: inline-block;
+    color: #B45309;
+    background: #FEF3C7;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================
+   CHARTS
+========================= */
+
+.chart-card {
+    height: 350px;
+    padding: 25px;
+    position: relative;
+}
+
+/* =========================
+   CACHE MANAGEMENT
+========================= */
+
+.cache-card {
+    max-width: 350px;
+}
+
+.cache-card p {
+    color: #58717D;
+    margin-bottom: 15px;
+}
+
+.cache-card h2 {
+    color: #087E9B;
+    font-size: 30px;
+}
+
+/* =========================
+   HTTP REQUEST LOGS
+========================= */
+
+.log-card {
+    overflow-x: auto;
+}
+
+.logs-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 600px;
+}
+
+.logs-table th {
+    background: #C8E3E9;
+    color: #164E63;
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.logs-table td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #CFDEE3;
+    color: #365B69;
+    font-size: 13px;
+}
+
+.logs-table tbody tr:hover {
+    background: #E1EDF0;
+}
+
+/* =========================
+   RESPONSIVE LAYOUT
+========================= */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .server-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 180px;
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        margin-left: 180px;
+        padding: 20px;
+        width: calc(100% - 180px);
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
